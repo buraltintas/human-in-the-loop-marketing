@@ -19,10 +19,11 @@ Silence is not a yes. A yes covers one text, one group of people and one set of 
 
 1. Write the request down in the owner's own words. Do not translate it into marketing language.
 2. Say whether you agree, and why, before you start. Then carry it out either way. Change your opinion when you learn something new, and say what it was.
-3. Do not patch the sentence in by hand. Give the request to the panel: put it in `requests` and the text in use today in `current`, and run `workflows/write-and-score.js` again. Writers carry the request out and the jury scores the new texts next to the old one without knowing which is which.
-4. Repeat until the jury lets the text go out. If it does not, ask the owner for the fact or decision that is missing, not for approval.
-5. If the old text wins, say so and show both: the best text that carries out the request, and the old one with its score. The owner chooses.
-6. Humanizer, checks, show again. Name what changed in one line, so that the owner does not have to compare two texts.
+3. If the owner writes again while a round is running, stop the round and start it with the new words. A round that answers yesterday's request costs the same.
+4. Do not patch the sentence in by hand. Give the request to the panel: put it in `requests` and the text in use today in `current`, and run `workflows/write-and-score.js` again. Writers carry the request out and the jury scores the new texts next to the old one without knowing which is which.
+5. Repeat until the jury lets the text go out. If it does not, ask the owner for the fact or decision that is missing, not for approval.
+6. If the old text wins, say so and show both: the best text that carries out the request, and the old one with its score. The owner chooses.
+7. Humanizer, checks, show again. Name what changed in one line, so that the owner does not have to compare two texts.
 
 ## A rule that lasts
 

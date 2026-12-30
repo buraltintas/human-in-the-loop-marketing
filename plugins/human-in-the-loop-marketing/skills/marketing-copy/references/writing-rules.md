@@ -20,7 +20,7 @@ Pick a different moment for each person and write from the facts of that moment.
 | Do not write | Why |
 |---|---|
 | "I've made an app…" as the first sentence | The reader has not seen anything about themselves yet |
-| An invented scene starting with "When…" or "Imagine…" | The reader may never have lived it |
+| An invented scene starting with "When…" or "Imagine…" | The reader may never have lived it. This also goes for questions: ask "how do you share the figures with your customers?" and not what the customer has in hand that evening |
 | "I don't know", "I'm guessing", "I'm curious" | Nobody buys from a sender who opens with what they do not know |
 | Where you found the address | It does not help the reader. If they ask, tell the truth |
 | What the product does not do | It does not help the reader. If they ask, tell the truth |
