@@ -22,8 +22,9 @@ Silence is not a yes. A yes covers one text, one group of people and one set of 
 3. If the owner writes again while a round is running, stop the round and start it with the new words. A round that answers yesterday's request costs the same.
 4. Do not patch the sentence in by hand. Give the request to the panel: put it in `requests` and the text in use today in `current`, and run `workflows/write-and-score.js` again. Writers carry the request out and the jury scores the new texts next to the old one without knowing which is which.
 5. Repeat until the jury lets the text go out. If it does not, ask the owner for the fact or decision that is missing, not for approval.
-6. If the old text wins, say so and show both: the best text that carries out the request, and the old one with its score. The owner chooses.
-7. Humanizer, checks, show again. Name what changed in one line, so that the owner does not have to compare two texts.
+6. A sentence the owner wrote stays word for word. Tell the jury that it is fixed, so that they judge the text around it. If the score drops, show the real number and say what you think of the change.
+7. If the old text wins, say so and show both: the best text that carries out the request, and the old one with its score. The owner chooses.
+8. Humanizer, checks, show again. Name what changed in one line, so that the owner does not have to compare two texts.
 
 ## A rule that lasts
 
@@ -42,3 +43,5 @@ The owner is not the reader. "I would not open this" is information worth checki
 ## Replies
 
 A reply from a recipient starts a new, smaller round: their message becomes the evidence, the owner's wish becomes the brief, and the answer goes through writers, jury and approval like any other text. The rule holds for a one-line answer too. If they ask something you left out of the first message, such as the price or where you found the address, tell the truth.
+
+An answer that offers something needs the next step ready before it goes out: what you will make if they say yes, from which sources, in which languages, and who checks the figures. A trial run proves that you can make it. The real one waits for their yes, and the owner sees it before they do.
