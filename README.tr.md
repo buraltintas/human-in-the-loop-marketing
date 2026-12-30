@@ -8,8 +8,10 @@ Yazarlar yazar, jüri kimin yazdığını bilmeden puanlar ve eksiğini söyler.
 
 ```mermaid
 flowchart TD
-  P[İşi kendi cümlelerinle<br/>anlatırsın] --> A[Ülke, okur, kanıt,<br/>ürün gerçekte ne yapıyor]
-  A --> B[Yazarlar<br/>birbirini görmez]
+  P[İşi kendi cümlelerinle<br/>anlatırsın] --> A[Araştırma<br/>okur, firması, müşteri yorumları,<br/>ülke, ürün]
+  A --> K{Dosya<br/>tamam mı?}
+  K -->|hayır| A
+  K -->|evet| B[Yazarlar<br/>birbirini görmez]
   B --> C[Jüri<br/>isimsiz puanlar, itiraz eder]
   C --> H[Düzeltme<br/>itirazlara cevap verir]
   H --> I[Jüri<br/>yeniden puanlar]
@@ -30,9 +32,11 @@ Kendi ürünümüzü üç ülkede tanıtmak için yüzden fazla firmaya mail haz
 
 Tek başına yazan yapay zekâ kendi metnini düzelttikçe daha dolambaçlı yazıyor. Son denememizde iki kısa mesajı 40 yazar baştan yazdı, başka 40 ajan puanladı. Tek ajanın önceden yazdığı metinler de isimsiz olarak aralarındaydı: biri 41 metin içinde sonuncu, öbürü 40 metin içinde 27. oldu.
 
+Sonra işin sahibi, iki alıcının sitelerini ve müşteri yorumlarını okuyup okumadığımızı sordu. Yalnız profil başlıklarına bakmıştık. Kazanan metinlerden biri alıcının mesleğini yanlış söylüyor, öbürü yıllardır yaptığı işle ilgili acemi sorusu soruyordu. Jüri de fark etmemişti, çünkü ona da söylememiştik. O günden beri araştırma olmadan yazı yazılmıyor ve jüri okurun kim olduğunu biliyor.
+
 ## Ne yapar
 
-1. Okur ve yol: sayfa ya da gönderiyse okurun kim olduğunu ve nereden geldiğini yazar. Mesajsa o ülkede izinsiz yazmanın yasal olup olmadığına bakar, kişiyi ve görevini firmanın kendi sitesinden doğrular.
+1. Okur ve yol: sayfa ya da gönderiyse okurun kim olduğunu ve nereden geldiğini yazar. Mesajsa o ülkede izinsiz yazmanın yasal olup olmadığına bakar, sonra kişinin kendi sitesini, öbür firmalarını, müşterilerinin ne dediğini ve kendisinin ne anlattığını okur. Bundan kaynaklı kısa bir dosya çıkar; dosya yoksa yazarlar başlamaz. [`research.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/research.md)
 2. Kanıt: bu meslek işini bugün nasıl yapıyor, hangi aracı kullanıyor, basın benzer araçlar hakkında ne yazmış.
 3. Ürün: söz verilecek her şeyi koddan ya da canlı üründen kontrol eder.
 4. Yazarlar ve jüri: farklı mesleklerden yazarlar aynı yazıyı birbirini görmeden yazar. Ayrı puanlayıcılar metinleri isimsiz puanlar. Bugün kullandığın metin de aralarına girer.

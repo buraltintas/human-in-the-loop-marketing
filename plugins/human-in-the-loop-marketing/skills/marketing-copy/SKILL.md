@@ -15,6 +15,7 @@ Answer in the owner's language. Write the copy in the reader's language.
 
 Read these when you reach the step that needs them:
 
+- `references/research.md`: before anything else about a reader. No dossier, no text. This includes a one-line answer.
 - `references/writing-rules.md`: before writing any text, every time.
 - `references/countries.md`: before choosing a channel. `references/adding-a-country.md` when the country is not in it.
 - `references/human-approval.md`: every time the owner answers.
@@ -40,7 +41,7 @@ For messages to a person or a firm. For a page, a post or an ad, describe the re
 
 Check which channels the law leaves open without prior consent in that country. Do not write text for a closed channel; it ends up in the bin.
 
-For each recipient, confirm on their own site: name, role, what they sell, address, whether they are still trading. Write "not found" when you cannot find something. Leave out personal mailboxes and addresses the site hides from robots.
+Fill in the dossier from `references/research.md` for each recipient: their own site, their other firms, what customers say about them, what they have said themselves, and how a case runs at their desk. A profile headline is not enough. Write "not found" when you cannot find something. Leave out personal mailboxes and addresses the site hides from robots.
 
 ## 2. Evidence
 
@@ -68,7 +69,7 @@ One writer who reviews their own work keeps polishing the same bad idea. Use a p
 
 `workflows/write-and-score.js` does this with the Workflow tool; its header explains the input. It starts one agent per writer, reviser and grader, and the jury sits twice, so tell the owner the number and check the remaining usage before a large round. With no Workflow tool, run the same steps with fewer subagents.
 
-Give the writers the owner's own description of the job, word for word, and the facts from steps 1 to 3. Do not give them old drafts. Drafts that were corrected again and again became more twisted each time; starting from the facts worked better.
+Give the writers the owner's own description of the job, word for word, and the facts from steps 1 to 3. The dossier goes into `research` for each recipient; the workflow refuses to start without it. Graders read it too, because the recipient knows these things and will notice a wrong word at once. Do not give them old drafts. Drafts that were corrected again and again became more twisted each time; starting from the facts worked better.
 
 Do not stop because a text passed the threshold. The objections matter more than the number. In one of our rounds nearly every grader named the same gap, the text did not say why the sender was asking, and the winner was shown to the owner with that gap still in it. Answer the common objections first. When one cannot be answered without inventing a fact or breaking a limit, tell the owner which one and why.
 
@@ -83,7 +84,7 @@ Then run a humanizer pass on the winner. "I looked at it myself" does not count.
 ## 5. Check
 
 1. For messages: `python3 scripts/check.py messages.json --lang en`. It looks for banned words, length, repeats and a missing opt-out line. Add `--rules rules.json` when the owner has ruled something out.
-2. Two agents who did not write the text: one compares every sentence about the person with the person's own site, the other compares every sentence about the product with the code. Remove what is wrong or cannot be shown.
+2. The workflow ends with an agent who compares the best three texts with the dossier and the product facts; read its `problems`. Then check the winner yourself against the person's own site and the product's code. Remove what is wrong or cannot be shown.
 3. One agent who has seen nothing reads it once, as someone in that job, tired, on a phone, in a second language. It must be able to say what is offered and what is being asked. If it had to read a sentence twice, rewrite the sentence.
 
 ## 6. Show

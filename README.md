@@ -8,8 +8,10 @@ Writers write. A jury scores without knowing who wrote what and says what is mis
 
 ```mermaid
 flowchart TD
-  P[You describe the job<br/>in your own words] --> A[Country, reader, evidence,<br/>what the product really does]
-  A --> B[Writers<br/>work apart]
+  P[You describe the job<br/>in your own words] --> A[Research<br/>reader, firm, customer reviews,<br/>country, product]
+  A --> K{Dossier<br/>complete?}
+  K -->|no| A
+  K -->|yes| B[Writers<br/>work apart]
   B --> C[Jury<br/>scores blind and objects]
   C --> H[Revision<br/>answers the objections]
   H --> I[Jury<br/>scores again]
@@ -30,9 +32,11 @@ We prepared emails to more than a hundred firms to introduce our own product in 
 
 An AI that writes alone gets more twisted the more it corrects itself. In our latest round 40 writers rewrote two short messages from scratch and 40 other agents scored them. The versions one agent had written earlier were in the pile without a label. One came last of 41, the other 27th of 40.
 
+Then the owner asked whether we had read the two readers' own sites and their customers' reviews. We had read only their profile headlines. One winning text gave the reader the wrong trade, and the other asked a beginner's question about work the reader had done for years. No grader had noticed, because nobody had told them either. Since then nothing is written without research, and the jury knows who the reader is.
+
 ## What it does
 
-1. Reader and channel: for a page or a post it describes the reader and where they come from. For a message it checks whether you may write without consent in that country, and confirms the person and their role on the firm's own site.
+1. Reader and channel: for a page or a post it describes the reader and where they come from. For a message it checks whether you may write without consent in that country, then reads the person's own site, their other firms, what customers say about them and what they have said themselves. The result is a short dossier with sources, and the workflow refuses to write without it. [`research.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/research.md)
 2. Evidence: how this trade works today, which tool it uses, and what the press has written about similar tools.
 3. Product: checks every promise against the code or the live product.
 4. Writers and jury: writers from different trades write the same text without seeing each other. Separate graders score the texts blind. The text you use today goes into the pile too.
