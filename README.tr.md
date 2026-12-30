@@ -4,7 +4,7 @@
 
 Son sözü insanın söylediği bir yapay zekâ pazarlama çalışması (human-in-the-loop AI marketing). Claude Code için bir skill: dışarı çıkacak pazarlama yazısını araştırmadan onaya kadar hazırlar. Mail, LinkedIn mesajı, basın yazısı, açılış sayfası, sosyal medya gönderisi, mağaza metni.
 
-Yazarlar yazar, jüri kimin yazdığını bilmeden puanlar ve eksiğini söyler. Metin o eksiklere göre düzeltilip yeniden puanlanır. Kazanan metin humanizer'dan geçer, sonra sana sunulur. Sen evet demeden hiçbir şey gitmez, yayınlanmaz.
+Yazarlar yazar, jüri kimin yazdığını bilmeden puanlar ve eksiğini söyler. Jüri "bu gidebilir" diyene kadar metin yazarlara geri döner. Kazanan metin humanizer'dan geçer, sonra sana sunulur. Sen evet demeden hiçbir şey gitmez, yayınlanmaz.
 
 ```mermaid
 flowchart TD
@@ -13,10 +13,12 @@ flowchart TD
   K -->|hayır| A
   K -->|evet| B[Yazarlar<br/>birbirini görmez]
   B --> C[Jüri<br/>isimsiz puanlar, itiraz eder]
-  C --> H[Düzeltme<br/>itirazlara cevap verir]
-  H --> I[Jüri<br/>yeniden puanlar]
-  I -->|sınırın altında| B
-  I --> D[Humanizer ve<br/>doğruluk kontrolü]
+  C --> I{Jüri<br/>gitsin diyor mu?}
+  I -->|hayır| H[Yazarlar<br/>itirazları cevaplar]
+  H --> C
+  H -->|bir bilgi ya da<br/>karar eksik| Q[Sana yalnız<br/>o sorulur]
+  Q --> H
+  I -->|evet| D[Humanizer<br/>ve bilgi kontrolü]
   D --> F{Sen okursun}
   F -->|değiştir, şunu ekle,<br/>bunu bir daha yazma| R[Sözün işin tarifine ve<br/>kurallara girer]
   F -->|şu skill'i kullan| S[Skill okunur, sana<br/>gösterilir, kurulur]
@@ -40,7 +42,7 @@ Sonra işin sahibi, iki alıcının sitelerini ve müşteri yorumlarını okuyup
 2. Kanıt: bu meslek işini bugün nasıl yapıyor, hangi aracı kullanıyor, basın benzer araçlar hakkında ne yazmış.
 3. Ürün: söz verilecek her şeyi koddan ya da canlı üründen kontrol eder.
 4. Yazarlar ve jüri: farklı mesleklerden yazarlar aynı yazıyı birbirini görmeden yazar. Ayrı puanlayıcılar metinleri isimsiz puanlar. Bugün kullandığın metin de aralarına girer.
-5. Düzeltme: jürinin "eksik" dedikleri yazarlara geri gider. Düzelen metin, önceki kazananla yan yana yeniden puanlanır. Cevaplanamayan itiraz sana açıkça söylenir.
+5. Düzeltme: her itiraz yazarlara geri gider, jüri yeni metni önceki kazananla yan yana puanlar. Jüri "bu gidebilir" diyene kadar böyle sürer. İtirazı kapanmamış metin onayına sunulmaz. Cevap yalnız senin bildiğin bir şeye bağlıysa sana o tek şey sorulur.
 6. Humanizer: kazanan metindeki makine yazısı izlerini temizler.
 7. Kontrol: yasak kelime, uzunluk ve tekrar taraması, iddiaların doğrulanması, metni ilk kez gören birinin tek okuması.
 8. Onay: kime, hangi metin, hangi gün. Tek bir açık soru sorar ve cevabını bekler.
@@ -86,7 +88,7 @@ Sonra projende düz yazıyla iste: "Leeds'teki emlak ofislerine yazmak istiyorum
 
 - Puan, yapay zekâ okurlarının görüşüdür, cevap ya da tıklama oranı değildir. Aynı jüri aynı metinleri bir sonraki turda ters sırayla dizebildi. Anlaşılmayan cümleyi bulmakta iyi, hangisine daha çok cevap geleceğini bilmekte güvenilmez.
 - Bizim gönderimlerimizin cevap oranı henüz belli değil. Bu yüzden burada bir başarı rakamı yok.
-- Büyük tur kullanım hakkı harcar. 40 yazar ve 40 puanlayıcılık tur yaklaşık 5,5 milyon token işledi. Akış varsayılan olarak 10 yazarla başlar; jüri iki kez oturur.
+- Büyük tur kullanım hakkı harcar. 40 yazar ve 40 puanlayıcılık tur yaklaşık 5,5 milyon token işledi. Akış varsayılan olarak 10 yazarla başlar; jüri en çok dört kez oturur.
 - Ülke notları hukuki görüş değildir. Her partiden önce resmî sayfayı yeniden aç.
 - Şimdiye kadar en çok mail ve LinkedIn mesajında kullandık. Sayfa, gönderi ve mağaza metni aynı adımlardan geçer ama onlarda daha az denendi.
 - Toplu mail aracı değildir. Her mesaj bir kişiye yazılır.

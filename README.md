@@ -4,7 +4,7 @@
 
 Human-in-the-loop AI marketing. A Claude Code skill that prepares the marketing copy you send out, from research to approval: emails, LinkedIn messages, press pitches, landing pages, social posts and store text.
 
-Writers write. A jury scores without knowing who wrote what and says what is missing. The text is rewritten to answer that and scored again. The winner goes through a humanizer, and then it comes to you. Nothing is sent or published until you say yes.
+Writers write. A jury scores without knowing who wrote what and says what is missing. The text goes back to the writers until the jury lets it go out. The winner goes through a humanizer, and then it comes to you. Nothing is sent or published until you say yes.
 
 ```mermaid
 flowchart TD
@@ -13,10 +13,12 @@ flowchart TD
   K -->|no| A
   K -->|yes| B[Writers<br/>work apart]
   B --> C[Jury<br/>scores blind and objects]
-  C --> H[Revision<br/>answers the objections]
-  H --> I[Jury<br/>scores again]
-  I -->|below the bar| B
-  I --> D[Humanizer<br/>and fact check]
+  C --> I{Does the jury<br/>let it go out?}
+  I -->|no| H[Writers answer<br/>the objections]
+  H --> C
+  H -->|a fact or decision<br/>is missing| Q[You are asked<br/>that one thing]
+  Q --> H
+  I -->|yes| D[Humanizer<br/>and fact check]
   D --> F{You read it}
   F -->|change it, add this,<br/>never write that| R[Your words join the brief<br/>and the rules]
   F -->|use this skill| S[Skill is read, shown to you,<br/>installed]
@@ -40,7 +42,7 @@ Then the owner asked whether we had read the two readers' own sites and their cu
 2. Evidence: how this trade works today, which tool it uses, and what the press has written about similar tools.
 3. Product: checks every promise against the code or the live product.
 4. Writers and jury: writers from different trades write the same text without seeing each other. Separate graders score the texts blind. The text you use today goes into the pile too.
-5. Revision: what the jury calls missing goes back to the writers. The new text is scored again next to the earlier winner. You are told about any objection that cannot be answered.
+5. Revision: every objection goes back to the writers, and the jury scores the new text next to the earlier winner. This repeats until the jury lets a text go out. A text with an open objection does not come to you for approval. When the answer needs something only you know, you are asked for that one thing.
 6. Humanizer: removes the marks of machine writing from the winner.
 7. Checks: a scan for banned words, length and repeats, verification of the claims, and one reading by an agent that has never seen the text.
 8. Approval: who gets which text on which day. It asks one clear question and waits.
@@ -86,7 +88,7 @@ Then ask in plain words inside your project: "I want to write to estate agents i
 
 - A score is the opinion of AI readers and says nothing certain about replies or clicks. The same jury once put the same texts in the opposite order one round later. It is good at finding a sentence nobody understands and unreliable at predicting which text gets more answers.
 - We do not know the reply rate of our own messages yet, so there is no success figure here.
-- A large round uses a lot of your plan. The round with 40 writers and 40 graders processed about 5.5 million tokens. The workflow starts with 10 writers by default, and the jury sits twice.
+- A large round uses a lot of your plan. The round with 40 writers and 40 graders processed about 5.5 million tokens. The workflow starts with 10 writers by default, and the jury can sit up to four times.
 - The country notes are not legal advice. Open the official page again before each batch.
 - So far we have used it mostly for emails and LinkedIn messages. Pages, posts and store text go through the same steps, but we have tried those less.
 - This is not a bulk mail tool. Each message is written for one person.

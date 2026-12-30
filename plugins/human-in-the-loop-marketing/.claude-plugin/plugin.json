@@ -1,6 +1,6 @@
 {
   "name": "human-in-the-loop-marketing",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Researches, writes, scores, revises and checks marketing copy with separate writer and jury agents: emails, LinkedIn messages, press pitches, pages, posts and store text. A human approves everything.",
   "author": {
     "name": "buraltintas",

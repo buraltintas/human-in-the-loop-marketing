@@ -64,16 +64,19 @@ One writer who reviews their own work keeps polishing the same bad idea. Use a p
 - Many writers with different trades write the text from scratch, without seeing each other.
 - A script drops texts that break a hard limit: length, banned words, more questions than allowed. Read its log: when it drops every text, the limit is wrong, not the writers.
 - The text in use today goes into the pile without a label.
-- Separate graders, some with the recipient's own job, score every text without knowing who wrote it. Each one says what keeps the best text from a 10.
-- Those objections go back to a few writers, who rewrite the best texts to answer them. The jury then scores the new texts next to the earlier winner.
+- Separate graders, some with the recipient's own job, score every text without knowing who wrote it. For each text they also say whether it may go out as it is and, if not, what must change.
+- An agent who wrote and scored nothing checks the winner against the dossier and the product facts.
+- Every objection goes back to a few writers, who rewrite the best texts. The jury scores again, and this repeats until it lets a text go out.
 
-`workflows/write-and-score.js` does this with the Workflow tool; its header explains the input. It starts one agent per writer, reviser and grader, and the jury sits twice, so tell the owner the number and check the remaining usage before a large round. With no Workflow tool, run the same steps with fewer subagents.
+`workflows/write-and-score.js` does this with the Workflow tool; its header explains the input. It starts one agent per writer, reviser and grader, and the jury can sit up to four times, so tell the owner the number and check the remaining usage before a large round. With no Workflow tool, run the same steps with fewer subagents.
 
 Give the writers the owner's own description of the job, word for word, and the facts from steps 1 to 3. The dossier goes into `research` for each recipient; the workflow refuses to start without it. Graders read it too, because the recipient knows these things and will notice a wrong word at once. Do not give them old drafts. Drafts that were corrected again and again became more twisted each time; starting from the facts worked better.
 
-Do not stop because a text passed the threshold. The objections matter more than the number. In one of our rounds nearly every grader named the same gap, the text did not say why the sender was asking, and the winner was shown to the owner with that gap still in it. Answer the common objections first. When one cannot be answered without inventing a fact or breaking a limit, tell the owner which one and why.
+A score above the threshold does not make a text ready. It is ready when the jury has stopped objecting, by default at most a quarter of it, and the checker finds nothing that must change. We used to show the owner a winner with a good score together with the objection that was still open. Their answer: "If the jury objects, why does it come to me?" An open objection is work for the writers.
 
-If the best score stays under the owner's threshold, start again with new writers and the graders' objections. Never raise a score by asking the same grader again.
+Some objections cannot be written away, because the answer needs a fact nobody gave you or a decision only the owner can make. The workflow returns those texts with `ready: false` and `stuckOn`. Look for the fact yourself first. If it cannot be found, ask the owner for that one thing in one sentence, and do not present the text for approval.
+
+If the best score stays under the owner's threshold, start again with new writers and the graders' objections. Never raise a score by asking the same grader again, and never clear an objection by raising `maxObjecting`.
 
 Scores are the opinion of AI readers. They are good at finding a sentence that nobody understands. They cannot tell you the reply or click rate: in our tests the same graders put the same texts in the opposite order one round later. Say this when you show a score.
 
@@ -84,12 +87,14 @@ Then run a humanizer pass on the winner. "I looked at it myself" does not count.
 ## 5. Check
 
 1. For messages: `python3 scripts/check.py messages.json --lang en`. It looks for banned words, length, repeats and a missing opt-out line. Add `--rules rules.json` when the owner has ruled something out.
-2. The workflow ends with an agent who compares the best three texts with the dossier and the product facts; read its `problems`. Then check the winner yourself against the person's own site and the product's code. Remove what is wrong or cannot be shown.
+2. Read what the workflow's checker says about the winner, including `worthKnowing`. Then check it yourself against the person's own site and the product's code. Remove what is wrong or cannot be shown.
 3. One agent who has seen nothing reads it once, as someone in that job, tired, on a phone, in a second language. It must be able to say what is offered and what is being asked. If it had to read a sentence twice, rewrite the sentence.
 
 ## 6. Show
 
-Do not make the owner read a hundred messages. Show one example per group, why it was chosen, who gets it and when. List separately those you advise against sending. Show the text itself, with the number of agents who saw it, the real score and the objection that is still open. Then ask one clear question that names the texts, who sees them, where, and on which dates.
+Only a text with `ready: true` is shown for approval. Changing a word afterwards sends it back to the jury: put the new text in `candidates`.
+
+Do not make the owner read a hundred messages. Show one example per group, why it was chosen, who gets it and when. List separately those you advise against sending. Show the text itself, with the number of agents who saw it, the real score and how many of the jury still objected. Then ask one clear question that names the texts, who sees them, where, and on which dates.
 
 The answer is rarely a plain yes. The owner corrects a sentence, asks for something to be added, rules something out for good, names a skill to use, or holds a group back. Each of these goes back to a different step, and `references/human-approval.md` says which. Two things hold for all of them: a change goes back through writers and jury with the old text in the pile, and nothing is sent until the new text has been shown and approved.
 
