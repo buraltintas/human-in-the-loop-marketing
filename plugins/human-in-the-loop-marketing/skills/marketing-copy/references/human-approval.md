@@ -45,3 +45,5 @@ The owner is not the reader. "I would not open this" is information worth checki
 A reply from a recipient starts a new, smaller round: their message becomes the evidence, the owner's wish becomes the brief, and the answer goes through writers, jury and approval like any other text. The rule holds for a one-line answer too. If they ask something you left out of the first message, such as the price or where you found the address, tell the truth.
 
 An answer that offers something needs the next step ready before it goes out: what you will make if they say yes, from which sources, in which languages, and who checks the figures. A trial run proves that you can make it. The real one waits for their yes, and the owner sees it before they do.
+
+When the reader answers with a link or the name of another product, they are usually asking "are you like this?". Look at it before you write, on a phone as well, say plainly what is the same and what is different, and do not talk the other product down.

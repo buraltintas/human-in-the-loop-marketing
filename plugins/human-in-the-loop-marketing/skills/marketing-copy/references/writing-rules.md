@@ -38,6 +38,7 @@ Pick a different moment for each person and write from the facts of that moment.
 | "We are building an app" when it is already in the stores | Say that it exists and that you keep improving it |
 | "It will speed up your work" | You have not seen their work. Say where it could be of use, in the words they used themselves |
 | "Compares loans" and nothing more | The reader thinks of offers from different banks. Say what is compared, for example different terms and rates |
+| Only the part the reader has to do ("you type in the amount and the rate") | The product looks like a form. Say what it does by itself: what it finds, what it builds, what comes out ready to use. A text can be true and still sell the product short |
 | An offer nobody has tried to fulfil | Make the example first, or drop the offer |
 | A promise of exact figures when they are estimates | Write "estimated" |
 

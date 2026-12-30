@@ -8,7 +8,7 @@ No text is written for a person or a group of readers until this page is filled 
 2. Their other firms. The legal notice, the company register and the profile often name different ones. Find out which one they work in today.
 3. What customers say: review sites of that trade, maps, the quotes on their own site. Note what is praised, what is criticised, and the date of the newest one.
 4. What they have said themselves: interviews, talks, posts, event pages.
-5. How the thing your product touches happens at their desk today, and with which tool.
+5. How the thing your product touches happens at their desk today, and with which tool. Look on both sides of the desk: the tools they use themselves, and the sites and firms they send their own customers to. The second group is easy to miss, and it is what the reader will compare you with first.
 
 Read public pages only, and skip a site that refuses automated reading. Do not collect private life, health, politics or family. The text will use one or two facts; the rest is there to keep you from writing nonsense.
 
