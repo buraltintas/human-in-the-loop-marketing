@@ -7,7 +7,7 @@ Human-in-the-loop AI marketing. A Claude Code skill that prepares the first emai
 Writers write, a jury scores without knowing who wrote what, the winner goes through a humanizer, and then it comes to you. Nothing is sent until you say yes.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Person and evidence] --> B[Writers<br/>work apart]
   B --> C[Jury<br/>scores blind]
   C -->|below the bar| B

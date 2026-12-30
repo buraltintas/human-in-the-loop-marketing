@@ -7,7 +7,7 @@ Son sözü insanın söylediği bir yapay zekâ pazarlama çalışması (human-i
 Yazarlar yazar, jüri kimin yazdığını bilmeden puanlar, kazanan metin humanizer'dan geçer, sonra sana sunulur. Sen evet demeden hiçbir şey gitmez.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Kişi ve kanıt] --> B[Yazarlar<br/>birbirini görmez]
   B --> C[Jüri<br/>isimsiz puanlar]
   C -->|sınırın altında| B
