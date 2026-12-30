@@ -1,12 +1,15 @@
 {
-  "name": "outreach-mail-kit",
-  "owner": { "name": "buraltintas", "url": "https://github.com/buraltintas" },
-  "description": "A Claude Code skill for first messages to businesses: check the law and the person first, let separate writer and grader agents work on the text, and send nothing without your yes.",
+  "name": "human-in-the-loop-marketing",
+  "owner": {
+    "name": "buraltintas",
+    "url": "https://github.com/buraltintas"
+  },
+  "description": "A Claude Code skill for marketing copy: writer agents write, a blind jury scores and objects, and a human decides.",
   "plugins": [
     {
-      "name": "outreach-mail-kit",
-      "source": "./plugins/outreach-mail-kit",
-      "description": "Researches, writes, scores, checks and schedules cold emails, LinkedIn messages and press pitches, one recipient at a time."
+      "name": "human-in-the-loop-marketing",
+      "source": "./plugins/human-in-the-loop-marketing",
+      "description": "Researches, writes, scores, revises and checks marketing copy with separate writer and jury agents: emails, LinkedIn messages, press pitches, pages, posts and store text. A human approves everything."
     }
   ]
 }

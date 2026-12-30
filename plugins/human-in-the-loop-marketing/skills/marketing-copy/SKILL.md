@@ -1,0 +1,109 @@
+---
+name: marketing-copy
+description: Prepares marketing copy from research to approval with separate writer and jury agents - cold emails, LinkedIn messages, press pitches, landing pages, social posts, app store and event text, ads. Use it whenever someone asks who to write to, what to write, to write, rewrite or score a text that goes out to customers or the press, or to prepare a country's campaign, even if they do not name the skill. Not for in-app labels, legal text or technical documentation.
+---
+
+# Marketing copy, from research to approval
+
+Marketing copy speaks for real people. Once a hundred readers have seen a wrong sentence it cannot be taken back, so the order matters: the reader and the evidence, then the text, then the checks, then the owner's yes, then the schedule. Agents write and judge; a human decides. This skill was written after one batch of emails had to be rewritten four times. Each time, one of these steps had been skipped.
+
+The owner decides. Your job is to bring the best text you can and say in a few short sentences why it is the best one.
+
+Answer in the owner's language. Write the copy in the reader's language.
+
+## Before you start
+
+Read these when you reach the step that needs them:
+
+- `references/writing-rules.md`: before writing any text, every time.
+- `references/countries.md`: before choosing a channel.
+- `references/sending.md`: before scheduling, changing or stopping mail.
+- `product.md` in the project: what the product does, for whom, what is free, what is paid. If it does not exist, write it first from the code or the live product and let the owner correct it. A writer who does not know the product invents one.
+- The project's own log of who has been written to. Nobody gets the same first message twice.
+
+## What changes with the kind of text
+
+| Text | Before writing | The jury asks | Goes out |
+|---|---|---|---|
+| Email, LinkedIn message, press pitch | Law, person, role (step 1) | Does this person answer? | Step 7, one by one |
+| Landing page, store or event text | Where the reader comes from and what they already know | Do they do the one thing the text asks? | The owner publishes, or says yes to a named place |
+| Social post, ad | Rules of the platform, and which claims need proof there | Do they stop, and do they understand it? | Same |
+
+Steps 2 to 6 are the same for all of them.
+
+## 1. Channel and person
+
+For messages to a person or a firm. For a page, a post or an ad, describe the reader instead: their job, where they come from, what they know already.
+
+Check which channels the law leaves open without prior consent in that country. Do not write text for a closed channel; it ends up in the bin.
+
+For each recipient, confirm on their own site: name, role, what they sell, address, whether they are still trading. Write "not found" when you cannot find something. Leave out personal mailboxes and addresses the site hides from robots.
+
+## 2. Evidence
+
+Three questions, three separate agents, at the same time:
+
+- How does this trade give a customer the answer today, in which words, and what do they complain about? Use their own words from forums and trade press.
+- Which tool do they use now, and what does it not do?
+- What has the trade press published about tools like this, and under what kind of headline?
+
+A feature that rivals lack is not an opening line by itself. Look for evidence that someone wants it.
+
+## 3. Does the product really do it
+
+Check every promise against the product's code or live version, for that country: does it exist, what does the customer see, in which language, free or paid. If something is not live yet, mark the message as waiting and say what it waits for.
+
+## 4. Write and score with a panel
+
+One writer who reviews their own work keeps polishing the same bad idea. Use a panel instead:
+
+- Many writers with different trades write the text from scratch, without seeing each other.
+- A script drops texts that break a hard limit: length, banned words, more questions than allowed. Read its log: when it drops every text, the limit is wrong, not the writers.
+- The text in use today goes into the pile without a label.
+- Separate graders, some with the recipient's own job, score every text without knowing who wrote it. Each one says what keeps the best text from a 10.
+- Those objections go back to a few writers, who rewrite the best texts to answer them. The jury then scores the new texts next to the earlier winner.
+
+`workflows/write-and-score.js` does this with the Workflow tool; its header explains the input. It starts one agent per writer, reviser and grader, and the jury sits twice, so tell the owner the number and check the remaining usage before a large round. With no Workflow tool, run the same steps with fewer subagents.
+
+Give the writers the owner's own description of the job, word for word, and the facts from steps 1 to 3. Do not give them old drafts. Drafts that were corrected again and again became more twisted each time; starting from the facts worked better.
+
+Do not stop because a text passed the threshold. The objections matter more than the number. In one of our rounds nearly every grader named the same gap, the text did not say why the sender was asking, and the winner was shown to the owner with that gap still in it. Answer the common objections first. When one cannot be answered without inventing a fact or breaking a limit, tell the owner which one and why.
+
+If the best score stays under the owner's threshold, start again with new writers and the graders' objections. Never raise a score by asking the same grader again.
+
+Scores are the opinion of AI readers. They are good at finding a sentence that nobody understands. They cannot tell you the reply or click rate: in our tests the same graders put the same texts in the opposite order one round later. Say this when you show a score.
+
+If marketing skills are installed, let the writers read the ones that fit, for example `cold-email`, `copywriting`, `customer-research` or `offers` from coreyhaines31/marketingskills. Where such a skill asks for customer results you do not have, skip that part.
+
+Then run a humanizer pass on the winner. "I looked at it myself" does not count.
+
+## 5. Check
+
+1. For messages: `python3 scripts/check.py messages.json --lang en`. It looks for banned words, length, repeats and a missing opt-out line.
+2. Two agents who did not write the text: one compares every sentence about the person with the person's own site, the other compares every sentence about the product with the code. Remove what is wrong or cannot be shown.
+3. One agent who has seen nothing reads it once, as someone in that job, tired, on a phone, in a second language. It must be able to say what is offered and what is being asked. If it had to read a sentence twice, rewrite the sentence.
+
+## 6. Show
+
+Do not make the owner read a hundred messages. Show one example per group, why it was chosen, who gets it and when. List separately those you advise against sending. Show the text itself, with the number of agents who saw it, the real score and the objection that is still open. Then ask one clear question that names the texts, who sees them, where, and on which dates.
+
+## 7. Send or publish
+
+Only after a clear yes. For messages follow `references/sending.md`. Afterwards read the whole outbox and compare it with the data: recipient, subject, date, time, count. Then update the log.
+
+## 8. Afterwards
+
+Count replies, sign-ups or clicks; do not guess. A reminder, a second message or a new recipient needs its own yes. Stop the batch and tell the owner if mail bounces or is marked as spam. Move cancelled mail to drafts instead of deleting it.
+
+## Message format
+
+One object per recipient:
+
+```json
+{"to": "", "firm": "", "person": "", "role": "", "group": "",
+ "subject": "", "body": ["Hello X,", "what they gain", "the product", "the offer", "the question", "opt-out line"],
+ "why": ["why this opening", "why this feature"],
+ "uses_now": "", "advice": "send | drop", "confidence": "high | medium | low", "waits_for": ""}
+```
+
+Write the `why` lines in the owner's language. They are often read more than the message.
