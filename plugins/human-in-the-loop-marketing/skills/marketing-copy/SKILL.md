@@ -57,6 +57,8 @@ A feature that rivals lack is not an opening line by itself. Look for evidence t
 
 Check every promise against the product's code or live version, for that country: does it exist, what does the customer see, in which language, free or paid. If something is not live yet, mark the message as waiting and say what it waits for.
 
+An offer is a promise too. If the text says "shall I make you an example?", make one before the text goes out, with the real product, and check every figure with a second, independent calculation. If you cannot make it, take the offer out. Write down what the real one needs (inputs, sources, languages), so a yes can be answered the same day. The owner sees the example before the reader does.
+
 ## 4. Write and score with a panel
 
 One writer who reviews their own work keeps polishing the same bad idea. Use a panel instead:

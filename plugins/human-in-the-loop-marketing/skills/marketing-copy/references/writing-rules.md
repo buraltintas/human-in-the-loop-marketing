@@ -34,6 +34,7 @@ Pick a different moment for each person and write from the facts of that moment.
 | A sentence that only repeats the reader's own website | Weak unless the gain follows at once |
 | Long dashes, groups of three, "not just X but Y" | They read as machine writing |
 | Invented users, numbers or quotes | Never |
+| An offer nobody has tried to fulfil | Make the example first, or drop the offer |
 | A promise of exact figures when they are estimates | Write "estimated" |
 
 ## In every country
