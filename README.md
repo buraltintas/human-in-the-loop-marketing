@@ -8,16 +8,20 @@ Writers write. A jury scores without knowing who wrote what and says what is mis
 
 ```mermaid
 flowchart TD
-  A[Reader and evidence] --> B[Writers<br/>work apart]
-  B --> C[Jury<br/>scores blind]
+  P[You describe the job<br/>in your own words] --> A[Country, reader, evidence,<br/>what the product really does]
+  A --> B[Writers<br/>work apart]
+  B --> C[Jury<br/>scores blind and objects]
   C --> H[Revision<br/>answers the objections]
   H --> I[Jury<br/>scores again]
   I -->|below the bar| B
-  I --> D[Humanizer]
-  D --> E[Fact check]
-  E --> F{Human approval}
-  F -->|no| B
+  I --> D[Humanizer<br/>and fact check]
+  D --> F{You read it}
+  F -->|change it, add this,<br/>never write that| R[Your words join the brief<br/>and the rules]
+  F -->|use this skill| S[Skill is read, shown to you,<br/>installed]
+  R --> B
+  S --> B
   F -->|yes| G[Send or publish]
+  G -->|a reply arrives| B
 ```
 
 ## Why we made it
@@ -36,7 +40,9 @@ An AI that writes alone gets more twisted the more it corrects itself. In our la
 6. Humanizer: removes the marks of machine writing from the winner.
 7. Checks: a scan for banned words, length and repeats, verification of the claims, and one reading by an agent that has never seen the text.
 8. Approval: who gets which text on which day. It asks one clear question and waits.
-9. Send or publish: messages go out a few a day, one by one. It stops when mail bounces or is marked as spam.
+9. Your answer: a correction or a wish goes back to the writers in your own words, and the jury scores the new text next to the old one. "Never write that again" becomes a rule, and every waiting text is checked against it. [`human-approval.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/human-approval.md) lists every kind of answer and where it leads.
+10. New skills: name one at any point. It is read first, you are told what it does and what it runs, and after your yes the writers use it in the next round. [`adding-skills.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/adding-skills.md)
+11. Send or publish: messages go out a few a day, one by one. It stops when mail bounces or is marked as spam. The answer to a reply goes through the same steps, even when it is one line.
 
 ## What it uses
 
@@ -48,7 +54,11 @@ An AI that writes alone gets more twisted the more it corrects itself. In our la
 | [humanizer](https://github.com/blader/humanizer) (Siqi Chen, MIT) | Finds the marks of AI writing. Installed separately |
 | [marketingskills](https://github.com/coreyhaines31/marketingskills) (Corey Haines, MIT) | The marketing knowledge the writers read: cold-email, copywriting, customer-research, offers. Optional, installed separately |
 
-The writing rules are in [`writing-rules.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/writing-rules.md) and the country rules in [`countries.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/countries.md), covering the United Kingdom, the United States, Germany and Türkiye.
+The writing rules are in [`writing-rules.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/writing-rules.md) and the country rules in [`countries.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/countries.md). They cover the United Kingdom, the United States, Germany, the United Arab Emirates and Türkiye.
+
+## Adding a country
+
+[`adding-a-country.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/adding-a-country.md) is the guide: seven questions about what may be sent without consent, where to look for the answers, how that trade speaks there, whether the product works there, and what to write down. It ends with the United Arab Emirates as a worked example. To share a country, open a pull request with the row, the official links and the date you read them.
 
 ## Install
 

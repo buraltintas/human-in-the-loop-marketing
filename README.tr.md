@@ -8,16 +8,20 @@ Yazarlar yazar, jüri kimin yazdığını bilmeden puanlar ve eksiğini söyler.
 
 ```mermaid
 flowchart TD
-  A[Okur ve kanıt] --> B[Yazarlar<br/>birbirini görmez]
-  B --> C[Jüri<br/>isimsiz puanlar]
-  C --> H[Düzeltme<br/>jürinin itirazlarına göre]
+  P[İşi kendi cümlelerinle<br/>anlatırsın] --> A[Ülke, okur, kanıt,<br/>ürün gerçekte ne yapıyor]
+  A --> B[Yazarlar<br/>birbirini görmez]
+  B --> C[Jüri<br/>isimsiz puanlar, itiraz eder]
+  C --> H[Düzeltme<br/>itirazlara cevap verir]
   H --> I[Jüri<br/>yeniden puanlar]
   I -->|sınırın altında| B
-  I --> D[Humanizer]
-  D --> E[Doğruluk kontrolü]
-  E --> F{İnsan onayı}
-  F -->|hayır| B
+  I --> D[Humanizer ve<br/>doğruluk kontrolü]
+  D --> F{Sen okursun}
+  F -->|değiştir, şunu ekle,<br/>bunu bir daha yazma| R[Sözün işin tarifine ve<br/>kurallara girer]
+  F -->|şu skill'i kullan| S[Skill okunur, sana<br/>gösterilir, kurulur]
+  R --> B
+  S --> B
   F -->|evet| G[Gönderim ya da yayın]
+  G -->|cevap gelir| B
 ```
 
 ## Neden yaptık
@@ -36,7 +40,9 @@ Tek başına yazan yapay zekâ kendi metnini düzelttikçe daha dolambaçlı yaz
 6. Humanizer: kazanan metindeki makine yazısı izlerini temizler.
 7. Kontrol: yasak kelime, uzunluk ve tekrar taraması, iddiaların doğrulanması, metni ilk kez gören birinin tek okuması.
 8. Onay: kime, hangi metin, hangi gün. Tek bir açık soru sorar ve cevabını bekler.
-9. Gönderim ya da yayın: mesajlar az sayıda, tek tek gider. Geri dönen ya da spam sayılan mail olursa durur.
+9. Senin cevabın: düzeltmen ya da isteğin kendi sözlerinle yazarlara geri gider, jüri yeni metni eskisiyle yan yana puanlar. "Bunu bir daha yazma" dersen kural olur ve bekleyen bütün metinler ona göre taranır. Hangi cevabın hangi adıma döndüğü [`human-approval.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/human-approval.md) içinde.
+10. Yeni skill: istediğin anda bir skill söyleyebilirsin. Önce okunur, ne yaptığı ve neyi çalıştırdığı sana anlatılır, evet dersen yazarlar sonraki turda onu kullanır. [`adding-skills.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/adding-skills.md)
+11. Gönderim ya da yayın: mesajlar az sayıda, tek tek gider. Geri dönen ya da spam sayılan mail olursa durur. Gelen mesaja verilecek cevap da tek satır olsa bile aynı yoldan geçer.
 
 ## Ne kullanır
 
@@ -48,7 +54,11 @@ Tek başına yazan yapay zekâ kendi metnini düzelttikçe daha dolambaçlı yaz
 | [humanizer](https://github.com/blader/humanizer) (Siqi Chen, MIT) | Metindeki yapay zekâ izlerini bulur. Ayrıca kurulur |
 | [marketingskills](https://github.com/coreyhaines31/marketingskills) (Corey Haines, MIT) | Yazarların okuduğu pazarlama bilgisi: cold-email, copywriting, customer-research, offers. İsteğe bağlı, ayrıca kurulur |
 
-Yazım kuralları [`writing-rules.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/writing-rules.md), ülke kuralları [`countries.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/countries.md) içinde. İngiltere, ABD, Almanya ve Türkiye var.
+Yazım kuralları [`writing-rules.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/writing-rules.md), ülke kuralları [`countries.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/countries.md) içinde. İngiltere, ABD, Almanya, Birleşik Arap Emirlikleri ve Türkiye var.
+
+## Ülke eklemek
+
+Rehber [`adding-a-country.md`](plugins/human-in-the-loop-marketing/skills/marketing-copy/references/adding-a-country.md) içinde (İngilizce): izinsiz neyin gönderilebileceğine dair yedi soru, cevapların nerede aranacağı, o mesleğin orada nasıl konuştuğu, ürünün orada çalışıp çalışmadığı ve sonunda neyin yazılacağı. Örnek olarak Birleşik Arap Emirlikleri baştan sona işlenmiş durumda. Ülke paylaşmak istersen satırı, resmî linkleri ve okuduğun tarihi içeren bir pull request aç.
 
 ## Kurulum
 

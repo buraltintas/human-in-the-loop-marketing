@@ -21,6 +21,7 @@ export const meta = {
 //               // for a page or a post, name the reader group: { name: 'mortgage brokers', who: 'arrive from ...' }
 //   writers:    ['...'], graders: ['...'],   // optional roles; the lists below are the default
 //   ownGraders: { a: ['...'] },              // optional: people with this recipient's own job
+//   requests:   ['say why I am asking'],     // optional: what the owner wants changed or added, word for word
 //   read:       ['/path/to/cold-email/SKILL.md'],   // optional: marketing knowledge every writer reads first
 //   maxChars: 600, maxQuestions: 1, banned: ['https?:'], threshold: 6.5,
 // }
@@ -41,6 +42,7 @@ const REVISERS = input.revisers === undefined ? 5 : input.revisers
 const MAX_CHARS = input.maxChars || 600
 const MAX_QUESTIONS = input.maxQuestions || 1
 const READ = input.read || []
+const REQUESTS = input.requests || []
 const BANNED = (input.banned || []).map((pattern) => new RegExp(pattern, 'i'))
 
 const WRITERS = input.writers || [
@@ -72,7 +74,9 @@ const RULES = `The owner's description of the job, which stands above every othe
 ${input.brief}
 
 Facts. Use only these; invent no number, customer, quote or feature:
-${input.facts}
+${input.facts}${REQUESTS.length ? `
+
+The owner has read the text in use today and asks for this. Carry out every point:\n${REQUESTS.map((r) => `- ${r}`).join('\n')}` : ''}
 
 What you write is a ${KIND}. It works when ${GOAL}.
 

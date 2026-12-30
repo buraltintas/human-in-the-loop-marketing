@@ -16,9 +16,12 @@ Answer in the owner's language. Write the copy in the reader's language.
 Read these when you reach the step that needs them:
 
 - `references/writing-rules.md`: before writing any text, every time.
-- `references/countries.md`: before choosing a channel.
+- `references/countries.md`: before choosing a channel. `references/adding-a-country.md` when the country is not in it.
+- `references/human-approval.md`: every time the owner answers.
+- `references/adding-skills.md`: before the first text, and whenever the owner names a skill.
 - `references/sending.md`: before scheduling, changing or stopping mail.
 - `product.md` in the project: what the product does, for whom, what is free, what is paid. If it does not exist, write it first from the code or the live product and let the owner correct it. A writer who does not know the product invents one.
+- `rules.md`, `rules.json` and `skills.md` in the project: what the owner has ruled out, and which skills they added. Create them with the first rule or skill.
 - The project's own log of who has been written to. Nobody gets the same first message twice.
 
 ## What changes with the kind of text
@@ -73,13 +76,13 @@ If the best score stays under the owner's threshold, start again with new writer
 
 Scores are the opinion of AI readers. They are good at finding a sentence that nobody understands. They cannot tell you the reply or click rate: in our tests the same graders put the same texts in the opposite order one round later. Say this when you show a score.
 
-If marketing skills are installed, let the writers read the ones that fit, for example `cold-email`, `copywriting`, `customer-research` or `offers` from coreyhaines31/marketingskills. Where such a skill asks for customer results you do not have, skip that part.
+If marketing skills are installed, let the writers read the ones that fit, for example `cold-email`, `copywriting`, `customer-research` or `offers` from coreyhaines31/marketingskills. Say which ones the writers read when you show the text. `references/adding-skills.md` explains how to choose, connect and test one.
 
 Then run a humanizer pass on the winner. "I looked at it myself" does not count.
 
 ## 5. Check
 
-1. For messages: `python3 scripts/check.py messages.json --lang en`. It looks for banned words, length, repeats and a missing opt-out line.
+1. For messages: `python3 scripts/check.py messages.json --lang en`. It looks for banned words, length, repeats and a missing opt-out line. Add `--rules rules.json` when the owner has ruled something out.
 2. Two agents who did not write the text: one compares every sentence about the person with the person's own site, the other compares every sentence about the product with the code. Remove what is wrong or cannot be shown.
 3. One agent who has seen nothing reads it once, as someone in that job, tired, on a phone, in a second language. It must be able to say what is offered and what is being asked. If it had to read a sentence twice, rewrite the sentence.
 
@@ -87,13 +90,15 @@ Then run a humanizer pass on the winner. "I looked at it myself" does not count.
 
 Do not make the owner read a hundred messages. Show one example per group, why it was chosen, who gets it and when. List separately those you advise against sending. Show the text itself, with the number of agents who saw it, the real score and the objection that is still open. Then ask one clear question that names the texts, who sees them, where, and on which dates.
 
+The answer is rarely a plain yes. The owner corrects a sentence, asks for something to be added, rules something out for good, names a skill to use, or holds a group back. Each of these goes back to a different step, and `references/human-approval.md` says which. Two things hold for all of them: a change goes back through writers and jury with the old text in the pile, and nothing is sent until the new text has been shown and approved.
+
 ## 7. Send or publish
 
-Only after a clear yes. For messages follow `references/sending.md`. Afterwards read the whole outbox and compare it with the data: recipient, subject, date, time, count. Then update the log.
+Only after a clear yes, and exactly the text that was approved. For messages follow `references/sending.md`. Afterwards read the whole outbox and compare it with the data: recipient, subject, date, time, count. Then update the log.
 
 ## 8. Afterwards
 
-Count replies, sign-ups or clicks; do not guess. A reminder, a second message or a new recipient needs its own yes. Stop the batch and tell the owner if mail bounces or is marked as spam. Move cancelled mail to drafts instead of deleting it.
+Count replies, sign-ups or clicks; do not guess. An answer to a reply goes through steps 4 to 6 again, however short it is. A reminder, a second message or a new recipient needs its own yes. Stop the batch and tell the owner if mail bounces or is marked as spam. Move cancelled mail to drafts instead of deleting it.
 
 ## Message format
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scan outreach messages for banned words, length, repeats and missing fields.
 
-Usage: python3 check.py messages.json [--lang en|de|tr] [--names rival1,rival2] [--limit 110]
+Usage: python3 check.py messages.json [--lang en|de|tr] [--names rival1,rival2] [--limit 110] [--rules rules.json]
 Exit code 1 when there is an ERROR. A WARNING is a place to look at, not a mistake by itself.
 """
 import argparse
@@ -51,7 +51,12 @@ def main() -> int:
     parser.add_argument("--lang", default="en", choices=sorted(BANNED))
     parser.add_argument("--names", default="", help="other companies' names, comma separated")
     parser.add_argument("--limit", type=int, default=110, help="words in the body")
+    parser.add_argument("--rules", help='the owner\'s own rules: [{"pattern": "...", "why": "..."}]')
     args = parser.parse_args()
+    banned = list(BANNED[args.lang])
+    if args.rules:
+        with open(args.rules, encoding="utf-8") as handle:
+            banned += [(rule["pattern"], rule["why"]) for rule in json.load(handle)]
 
     with open(args.file, encoding="utf-8") as handle:
         messages = json.load(handle)
@@ -74,7 +79,7 @@ def main() -> int:
         text = "\n".join([item.get("subject", ""), *body])
         opening = body[1] if len(body) > 1 else body[0]
 
-        for pattern, label in BANNED[args.lang]:
+        for pattern, label in banned:
             if re.search(pattern, text, re.I):
                 say("ERROR", item, f"banned: {label}")
         if re.search(r"[—–]", text):
