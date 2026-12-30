@@ -1,0 +1,12 @@
+{
+  "name": "outreach-mail-kit",
+  "owner": { "name": "buraltintas", "url": "https://github.com/buraltintas" },
+  "description": "A Claude Code skill for first messages to businesses: check the law and the person first, let separate writer and grader agents work on the text, and send nothing without your yes.",
+  "plugins": [
+    {
+      "name": "outreach-mail-kit",
+      "source": "./plugins/outreach-mail-kit",
+      "description": "Researches, writes, scores, checks and schedules cold emails, LinkedIn messages and press pitches, one recipient at a time."
+    }
+  ]
+}

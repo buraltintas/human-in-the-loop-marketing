@@ -1,0 +1,8 @@
+{
+  "name": "outreach-mail-kit",
+  "version": "1.0.0",
+  "description": "Researches, writes, scores, checks and schedules cold emails, LinkedIn messages and press pitches, one recipient at a time.",
+  "author": { "name": "buraltintas", "url": "https://github.com/buraltintas" },
+  "repository": "https://github.com/buraltintas/outreach-mail-kit",
+  "license": "MIT"
+}

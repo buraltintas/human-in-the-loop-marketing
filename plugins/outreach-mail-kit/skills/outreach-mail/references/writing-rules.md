@@ -1,0 +1,48 @@
+# Writing rules
+
+## The measure
+
+A tired person whose second language is English reads the message once on a phone. Afterwards they can say what is offered and what is being asked. A text that fails this is rewritten, whatever its score.
+
+## The order that worked
+
+1. One moment from the reader's own work, and what they could give their customer at that moment.
+2. The product, in one sentence, and how it is used.
+3. The offer, for example a free month, and an invitation to say what is missing.
+4. One small question that is easy to answer, for example "Shall I make you an example with one of your own listings?"
+
+55 to 110 words. The opt-out line goes at the bottom, small: `Reply "no" and I won't write again.`
+
+Pick a different moment for each person and write from the facts of that moment.
+
+## Left out, and why
+
+| Do not write | Why |
+|---|---|
+| "I've made an app…" as the first sentence | The reader has not seen anything about themselves yet |
+| An invented scene starting with "When…" or "Imagine…" | The reader may never have lived it |
+| "I don't know", "I'm guessing", "I'm curious" | Nobody buys from a sender who opens with what they do not know |
+| Where you found the address | It does not help the reader. If they ask, tell the truth |
+| What the product does not do | It does not help the reader. If they ask, tell the truth |
+| Two features described as one | That promises a feature that does not exist |
+| Success at home, sent abroad | It means nothing to a reader in another country |
+| "Launch", dates and places about yourself | The reader gains nothing |
+| "Free app" when there are ads or a paid plan | Only the part that is really free is called free |
+| Another company's name | Unfair to the reader and to the company named |
+| Prices and numbers in the subject line | They look like a scam |
+| "Your team", "your brokers" | Wrong for a one-person firm. Check first |
+| A sentence that only repeats the reader's own website | Weak unless the gain follows at once |
+| Long dashes, groups of three, "not just X but Y" | They read as machine writing |
+| Invented users, numbers or quotes | Never |
+| A promise of exact figures when they are estimates | Write "estimated" |
+
+## In every country
+
+- The reader's language, and the word their trade uses there.
+- Do not guess a person's gender from the name. Use the name or a plain hello.
+- Example names in the text come from that country.
+- The signature has a real name, a role, a way to reach the sender, and one link that opens the page for that country.
+
+## To a journalist
+
+An editor wants news, not a product. Find what that publication wrote about a similar tool and follow the shape of its headlines. Say plainly who is writing and why, what is free and what is paid, and who can answer questions.
