@@ -39,3 +39,7 @@ The reader is a group, so the dossier describes three real people from it with t
 ## Then ask again whether to write
 
 Research can end with "not this person" or "not with this product". Say so to the owner. A reader who does not do the thing your product helps with should not get a text about it, however good the sentence is.
+
+## Before you warn the owner about a rule
+
+"You are not allowed to write this" can stop a good text, so it needs the same care as a claim in the text. Read more than one official page. Local authorities and chambers sometimes read the same law differently. Tell the owner what each one says, and which wording is safe under all of them.

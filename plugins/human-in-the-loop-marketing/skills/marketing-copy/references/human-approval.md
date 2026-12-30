@@ -24,7 +24,9 @@ Silence is not a yes. A yes covers one text, one group of people and one set of 
 5. Repeat until the jury lets the text go out. If it does not, ask the owner for the fact or decision that is missing, not for approval.
 6. A sentence the owner wrote stays word for word. Tell the jury that it is fixed, so that they judge the text around it. If the score drops, show the real number and say what you think of the change.
 7. If the old text wins, say so and show both: the best text that carries out the request, and the old one with its score. The owner chooses.
-8. Humanizer, checks, show again. Name what changed in one line, so that the owner does not have to compare two texts.
+8. Owners add sentences one at a time and the text grows with each. When it has grown, put a shorter version that keeps their points next to it and let the jury compare. Show the winner and say what was left out.
+9. A score belongs to the text that was scored. If anything changed since, say that the jury has not seen this version, and do not answer "is it good?" with your own opinion alone.
+10. Humanizer, checks, show again. Name what changed in one line, so that the owner does not have to compare two texts.
 
 ## A rule that lasts
 
@@ -46,4 +48,6 @@ A reply from a recipient starts a new, smaller round: their message becomes the 
 
 An answer that offers something needs the next step ready before it goes out: what you will make if they say yes, from which sources, in which languages, and who checks the figures. A trial run proves that you can make it. The real one waits for their yes, and the owner sees it before they do.
 
-When the reader answers with a link or the name of another product, they are usually asking "are you like this?". Look at it before you write, on a phone as well, say plainly what is the same and what is different, and do not talk the other product down.
+When the reader answers with a link or the name of another product, they are usually asking "are you like this?". Look at it before you write, on a phone as well, say plainly what is the same and what is different, and do not talk the other product down. The first sentence answers the question.
+
+A reply does not have to end with a question. When the reader asked something, answer it and leave the door open ("if something keeps getting in your way, tell me"). A question added only because messages usually end with one reads as a sales trick.
