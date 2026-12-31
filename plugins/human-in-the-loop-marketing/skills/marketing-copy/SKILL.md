@@ -78,7 +78,7 @@ A score above the threshold does not make a text ready. It is ready when the jur
 
 Some objections cannot be written away, because the answer needs a fact nobody gave you or a decision only the owner can make. The workflow returns those texts with `ready: false` and `stuckOn`. Look for the fact yourself first. If it cannot be found, ask the owner for that one thing in one sentence, and do not present the text for approval.
 
-The first round is rarely the best one. For a text that matters, run the whole panel twice: `minRounds: 1` with as many revisers as writers sends the jury's objections back even when the first winner passed, and the full jury scores again. If you work with a smaller panel than the owner agreed to, say so before you start, and never loosen the length limit to let a text through.
+When a round fails, do not repeat it at the same size: double the panel. `doubling: true` sends the objections to twice as many writers and lets twice as many graders score (40 and 40, then 80 and 80, then 160 and 160). Tell the owner the size before each step, because each costs twice the one before. If you work with a smaller panel than the owner agreed to, say so before you start, and never loosen the length limit to let a text through.
 
 If the best score stays under the owner's threshold, start again with new writers and the graders' objections. Never raise a score by asking the same grader again, and never clear an objection by raising `maxObjecting`.
 

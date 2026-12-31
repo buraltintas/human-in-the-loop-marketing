@@ -31,14 +31,15 @@ export const meta = {
 //
 //   revisers: 5,        // writers who answer the jury's objections, for each reader in each round
 //   rounds: 3,          // how often the objections may go back to the writers
-//   minRounds: 0,       // rounds that always run. 1 sends even a cleared text back to the writers once and scores again
+//   doubling: true,     // when a round fails, the next one has twice as many revisers and graders: 40-40, 80-80, 160-160
 //   maxObjecting: 0.25, // share of the jury that may still object to a text that is cleared
 //
 // A text is ready when it passes the threshold, at most that share of the jury objects to it, and the
 // checker finds nothing that must change. Only ready texts are shown to the owner for approval.
 //
 // Agents started, at most: writers + (rounds + 1) x (graders + ownGraders + 1) + rounds x revisers, the
-// last two for each reader. A reader whose text is ready takes no further part.
+// last two for each reader. With doubling, count twice the writers and graders for each further round.
+// A reader whose text is ready takes no further part.
 
 const input = args || {}
 if (!input.brief || !input.facts || !Array.isArray(input.recipients) || !input.recipients.length) {
@@ -55,7 +56,7 @@ const GOAL = input.goal || 'the recipient answers'
 const THRESHOLD = input.threshold || 6.5
 const REVISERS = input.revisers || 5
 const ROUNDS = input.rounds === undefined ? 3 : input.rounds
-const MIN_ROUNDS = Math.min(input.minRounds || 0, ROUNDS)
+const DOUBLING = !!input.doubling
 const MAX_OBJECTING = input.maxObjecting === undefined ? 0.25 : input.maxObjecting
 const MAX_CHARS = input.maxChars || 600
 const MAX_QUESTIONS = input.maxQuestions || 1
@@ -169,11 +170,15 @@ const collect = (r, texts, extra) => {
 
 const mean = (a) => (a.length ? Math.round((a.reduce((x, y) => x + y, 0) / a.length) * 100) / 100 : 0)
 
+// With doubling, every job is held by two people in the second round, by four in the third, and so on.
+const many = (roles, turn) => Array.from({ length: roles.length * (DOUBLING ? 2 ** turn : 1) }, (_, i) =>
+  roles[i % roles.length] + (i < roles.length ? '' : `. You are person ${Math.floor(i / roles.length) + 1} with this job and have your own taste`))
+
 const cleared = (t) => t.graders > 0 && t.score >= THRESHOLD && t.objecting <= t.graders * MAX_OBJECTING
 
 const score = async (pile, readers, title, turn) => {
   const jobs = readers.filter((r) => pile[r.id].length).flatMap((r) =>
-    [...((input.ownGraders || {})[r.id] || []), ...GRADERS].map((role, i) => ({ r, role, i })))
+    [...((input.ownGraders || {})[r.id] || []), ...many(GRADERS, turn)].map((role, i) => ({ r, role, i })))
   const votes = (await parallel(jobs.map(({ r, role, i }) => () => {
     const list = pile[r.id]
     const shift = (i * 7 + turn) % list.length
@@ -269,7 +274,7 @@ const judge = async (piles, readers, title, checkTitle, turn) => {
     const best = s.last.table[0]
     if (!best) return
     s.problems = await check(r, best.text, checkTitle)
-    s.ready = turn >= MIN_ROUNDS && cleared(best) && !!s.problems && !s.problems.mustChange.length
+    s.ready = cleared(best) && !!s.problems && !s.problems.mustChange.length
     log(`${r.id}: ${best.score}, ${best.objecting} of ${best.graders} graders object, ${s.problems ? s.problems.mustChange.length : 'no'} finding(s) from the checker${s.ready ? ', ready' : ''}`)
   }))
 }
@@ -283,7 +288,7 @@ for (let turn = 1; turn <= ROUNDS; turn++) {
   phase('Revise')
   const revised = (await parallel(readers.flatMap((r) => {
     const { last, problems } = state[r.id]
-    return Array.from({ length: REVISERS }, (_, i) => () =>
+    return Array.from({ length: DOUBLING ? WRITERS.length * 2 ** turn : REVISERS }, (_, i) => () =>
       agent(`${WRITERS[(i + turn - 1) % WRITERS.length]}\n\n${RULES}\n\nThe reader is ${r.name}. ${r.who}\n${DOSSIER(r)}\n\nThe best texts so far, each with what the jury says must change:\n\n${last.table.slice(0, 3).map((t) => `Text:\n${t.text}\nObjections:\n${t.objections.map((o) => `- ${o}`).join('\n') || '- none'}`).join('\n\n')}\n\n${problems && problems.mustChange.length ? `A checker found this wrong in the first text:\n${problems.mustChange.map((p) => `- ${p}`).join('\n')}\n\n` : ''}Write one better text that removes these objections, the most frequent ones first. Keep what nobody objects to. Do not answer an objection by inventing a fact or breaking a limit; name it under "left" instead, with what the owner would have to tell us. ${i % 2 ? 'Change as little as you can.' : 'You may change the order or rewrite freely.'} Do not read files or use the web.`,
         { label: `reviser:${r.id}:${turn}.${i + 1}`, phase: 'Revise', schema: REVISED, effort: 'medium' }).then((v) => v && { id: r.id, by: `reviser ${turn}.${i + 1}`, ...v }))
   }))).filter(Boolean)
