@@ -60,5 +60,8 @@ If you have no news, look in your own data for a dated figure the readers would 
 - compare a random sample with the original sources (we took 60 of 794) and say in the mail what was counted, on which day, and how;
 - leave out a source that contradicts itself, and check that your filter removed only that one;
 - have the table ready, so that "yes, send it" can be answered the same day.
+- search for the same figure in the last three months. If a bigger data set was printed three weeks ago, yours is not news;
+- recount every ranking with only one kind of figure. Ours changed its first place when we separated two kinds of interest rate;
+- keep one finding in the mail. Reading days, sample limits and definitions belong in the table. A jury that asks for each of them turns the mail into a footnote.
 
 Read the legal notice to its last line. Some newsrooms give an address for press material there; others object in writing to unsolicited material sent to the same address. Do not write to the second kind, however well the story fits.
