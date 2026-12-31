@@ -31,6 +31,7 @@ export const meta = {
 //
 //   revisers: 5,        // writers who answer the jury's objections, for each reader in each round
 //   rounds: 3,          // how often the objections may go back to the writers
+//   minRounds: 0,       // rounds that always run. 1 sends even a cleared text back to the writers once and scores again
 //   maxObjecting: 0.25, // share of the jury that may still object to a text that is cleared
 //
 // A text is ready when it passes the threshold, at most that share of the jury objects to it, and the
@@ -54,6 +55,7 @@ const GOAL = input.goal || 'the recipient answers'
 const THRESHOLD = input.threshold || 6.5
 const REVISERS = input.revisers || 5
 const ROUNDS = input.rounds === undefined ? 3 : input.rounds
+const MIN_ROUNDS = Math.min(input.minRounds || 0, ROUNDS)
 const MAX_OBJECTING = input.maxObjecting === undefined ? 0.25 : input.maxObjecting
 const MAX_CHARS = input.maxChars || 600
 const MAX_QUESTIONS = input.maxQuestions || 1
@@ -267,7 +269,7 @@ const judge = async (piles, readers, title, checkTitle, turn) => {
     const best = s.last.table[0]
     if (!best) return
     s.problems = await check(r, best.text, checkTitle)
-    s.ready = cleared(best) && !!s.problems && !s.problems.mustChange.length
+    s.ready = turn >= MIN_ROUNDS && cleared(best) && !!s.problems && !s.problems.mustChange.length
     log(`${r.id}: ${best.score}, ${best.objecting} of ${best.graders} graders object, ${s.problems ? s.problems.mustChange.length : 'no'} finding(s) from the checker${s.ready ? ', ready' : ''}`)
   }))
 }

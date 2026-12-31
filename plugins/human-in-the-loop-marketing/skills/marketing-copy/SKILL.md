@@ -78,6 +78,8 @@ A score above the threshold does not make a text ready. It is ready when the jur
 
 Some objections cannot be written away, because the answer needs a fact nobody gave you or a decision only the owner can make. The workflow returns those texts with `ready: false` and `stuckOn`. Look for the fact yourself first. If it cannot be found, ask the owner for that one thing in one sentence, and do not present the text for approval.
 
+The first round is rarely the best one. For a text that matters, run the whole panel twice: `minRounds: 1` with as many revisers as writers sends the jury's objections back even when the first winner passed, and the full jury scores again. If you work with a smaller panel than the owner agreed to, say so before you start, and never loosen the length limit to let a text through.
+
 If the best score stays under the owner's threshold, start again with new writers and the graders' objections. Never raise a score by asking the same grader again, and never clear an objection by raising `maxObjecting`.
 
 Scores are the opinion of AI readers. They are good at finding a sentence that nobody understands. They cannot tell you the reply or click rate: in our tests the same graders put the same texts in the opposite order one round later. Say this when you show a score.
