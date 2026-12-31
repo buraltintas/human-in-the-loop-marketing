@@ -54,3 +54,11 @@ Pick a different moment for each person and write from the facts of that moment.
 ## To a journalist
 
 An editor wants news, not a product. Find what that publication wrote about a similar tool and follow the shape of its headlines. Say plainly who is writing and why, what is free and what is paid, and who can answer questions.
+
+If you have no news, look in your own data for a dated figure the readers would care about. Then the product is only the reason why you have it, and one sentence about it is enough. Before you offer a figure to a newsroom:
+
+- compare a random sample with the original sources (we took 60 of 794) and say in the mail what was counted, on which day, and how;
+- leave out a source that contradicts itself, and check that your filter removed only that one;
+- have the table ready, so that "yes, send it" can be answered the same day.
+
+Read the legal notice to its last line. Some newsrooms give an address for press material there; others object in writing to unsolicited material sent to the same address. Do not write to the second kind, however well the story fits.
